@@ -1,6 +1,10 @@
 # Geometry {#sec-geometry}
 
-This chapter introduces the topology-related concepts in plasma physics, including ropes, knots, boundaries, and null points. Usually, observers and modelers have different views of topology because of the tools at hand: observers have probes which give measurements as a function of both time and space, while modelers have full spatial-temporal information under the given resolution. It always amazes me how observers can deduce the general picture of plasma structures with such limited data. Incorporating observation experience into physics as well as diagnosing numerical simulations with physics are our main goals in studing geometry.
+::: {.callout-tip title="Related Chapters"}
+For magnetic reconnection physics, see @sec-reconnection and @sec-stability-reconnection; for cross-helicity and turbulence, see @sec-turbulence; for magnetopause boundaries, see @sec-magnetopause.
+:::
+
+This chapter introduces the topology-related concepts in plasma physics, including ropes, knots, boundaries, and null points. Usually, observers and modelers have different views of topology because of the tools at hand: observers have probes which give measurements as a function of both time and space, while modelers have full spatial-temporal information under the given resolution. It always amazes me how observers can deduce the general picture of plasma structures with such limited data. Incorporating observation experience into physics as well as diagnosing numerical simulations with physics are our main goals in studying geometry.
 
 Generally speaking, there are two ways of tackling the geometry problems: physics-based methods and statistical methods (classical and machine learning). We may find harmony when combining these two families and reach optimal results.
 
@@ -12,7 +16,7 @@ Define the Jacobian $\overleftrightarrow{G} = \nabla\mathbf{B}$ of the magnetic 
 
 * Minimum Gradient Analysis (MGA): In MGA, local orthogonal coordinate directions can be obtained from eigenvectors of $\overleftrightarrow{G}\overleftrightarrow{G}^\intercal$.
 
-MGA produces a set of basis vectors that are analogous with the ones from Minimum Variance Analysis ([MVA](https://henry2004y.github.io/VisAnaJulia/dev/man/analysis/#Minimum-Variance-Analysis-1)), with the eigenvector corresponding to the largest eigenvalue aligned with the vector that has maximal variation (which is denoted by $\hat{L}_\mathrm{MGA}$), the second one corresponding to the intermediate ($\hat{M}_\mathrm{MGA}$) and third the least variation ($\hat{N}_\mathrm{MGA}$). MDD produces a set of basis vectors where the eigenvector corresponding to the largest eigenvalue shows the direction of the displacement which produces the largest variation in $\mathbf{B}$ (the cross-sheet direction in a Harris current sheet; $\hat{L}_\mathrm{MDD}$), idem with smaller eigenvalues ($\hat{M}_\mathrm{MDD}$ and $\hat{N}_\mathrm{MDD}$, respectively). Both of these eigensystems have the same eigenvalues, but the eigenvectors differ and are not necessarily aligned with each others. We note here that for a one-dimensional structure, both of these eigensystem have only one well-defined eigenvector, and that for a 1D current sheet structure, the well-defined eigenvectors of different bases are orthogonal to each others, as shown in Figure~\ref{fig:shirepro}.
+MGA produces a set of basis vectors that are analogous with the ones from Minimum Variance Analysis ([MVA](https://henry2004y.github.io/VisAnaJulia/dev/man/analysis/#Minimum-Variance-Analysis-1)), with the eigenvector corresponding to the largest eigenvalue aligned with the vector that has maximal variation (which is denoted by $\hat{L}_\mathrm{MGA}$), the second one corresponding to the intermediate ($\hat{M}_\mathrm{MGA}$) and third the least variation ($\hat{N}_\mathrm{MGA}$). MDD produces a set of basis vectors where the eigenvector corresponding to the largest eigenvalue shows the direction of the displacement which produces the largest variation in $\mathbf{B}$ (the cross-sheet direction in a Harris current sheet; $\hat{L}_\mathrm{MDD}$), idem with smaller eigenvalues ($\hat{M}_\mathrm{MDD}$ and $\hat{N}_\mathrm{MDD}$, respectively). Both of these eigensystems have the same eigenvalues, but the eigenvectors differ and are not necessarily aligned with each others. We note here that for a one-dimensional structure, both of these eigensystems have only one well-defined eigenvector, and that for a 1D current sheet structure, the well-defined eigenvectors of different bases are orthogonal to each other, as shown in @fig-mva-mdd.
 
 ![a) MVA (MGA) and b) MDD eigenvectors $\vec{n}_\mathrm{max},\vec{n}_\mathrm{mid},\vec{n}_\mathrm{min}$, corresponding to largest, middle and minimum eigenvalues in a 1-D current sheet.](../images/MVA_MDD.png){#fig-mva-mdd}
 
@@ -66,7 +70,7 @@ $$
 
 The null points are simple saddle points and extremas of the flux function.
 
-![Neutral point classification in a well-defined local coordinate system. On the plane where $B_L=0$ and on the subset of that plane where $B_N = 0$, the O-points have $\partial B_N/\partial L < 0$, and X-points $\partial B_N/\partial L > 0$. Note that this classification assumes a right-handed coordinate system.](../images/MVA_MDD.png){#fig-mva-mdd}
+![Neutral point classification in a well-defined local coordinate system. On the plane where $B_L=0$ and on the subset of that plane where $B_N = 0$, the O-points have $\partial B_N/\partial L < 0$, and X-points $\partial B_N/\partial L > 0$. Note that this classification assumes a right-handed coordinate system.](../images/XO-2D.png){#fig-neutral-point-classification}
 
 ### 3D
 
@@ -221,7 +225,7 @@ $$
 $$ {#eq-reduced_magnetic_helicity}
 where $\nu$ is the frequency associated with the Wavelet function and the sampling period of the measured magnetic field in the radial tangential normal (RTN) coordinate system. The spectra $W_R(\nu, t)$, $W_T(\nu, t)$, and $W_N(\nu, t)$ are the wavelet transforms of time series of $\mathbf{B}_{1R}$, $\mathbf{B}_{1T}$, and $\mathbf{B}_{1N}$, respectively; and $W_T^\ast(\nu,t)$ is the conjugate of $W_T(\nu,t)$. From the resulting spectrogram of the magnetic helicity, $\sigma_m$, one can determine both the magnitude and the handedness (chirality) of underlying fluctuations at a specific scale. A positive value of $\sigma_m$ corresponds to right-handed chirality and a negative value to left-handed chirality.
 
-## Magnetospause Identification
+## Magnetopause Identification
 
 From pressure balance argument, let $\beta^\ast = (p_\text{th}+p_\text{dyn})/p_B$, we can have a simple criterion:
 $$

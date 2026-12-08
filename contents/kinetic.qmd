@@ -1,5 +1,11 @@
 # Kinetic Theory {#sec-kinetic}
 
+::: {.callout-tip title="Related Chapters"}
+For fluid reductions derived from velocity moments, see @sec-fluid; for the magnetized Vlasov–Maxwell dielectric tensor, see @sec-dispersion; for reduced low-frequency kinetics, see @sec-gyrokinetics; for kinetic particle simulations, see @sec-pic.
+
+For Vlasov electrostatic dispersion curves, $(x, v)$ phase-space Landau damping animations, and `PlasmaBO.jl` benchmarks, see **[PlasmaWaves.jl: Kinetic, Landau & Bernstein](https://henry2004y.github.io/PlasmaWaves/kinetic.html)** and **[Theory vs. PlasmaBO.jl](https://henry2004y.github.io/PlasmaWaves/confirm.html)**.
+:::
+
 ## Phase Space
 
 Consider a particle moving in a one-dimensional space and let the position of the particle be $x = x(t)$ and the velocity of the particle be $v = v(t)$. A way to visualize the $x$ and $v$ trajectories simultaneously is to plot these trajectories parametrically on a two-dimensional graph, where the horizontal coordinate is given by $x(t)$ and the vertical coordinate is given by $v(t)$. This x-v plane is called _phase-space_. The trajectory (or orbit) of several particles can be represented as a set of curves in phase-space. Examples of a few qualitatively different phase-space orbits are shown in @fig-phase-space.
@@ -343,7 +349,7 @@ $$ {#eq-vlasov-1d}
 It is straightforward to generalize @eq-vlasov-1d to three dimensions and so obtain the three-dimensional Vlasov equation,
 $$
 \frac{\partial f}{\partial t} + \mathbf{v}\cdot\nabla f +\frac{\partial}{\partial\mathbf{v}}\cdot(\mathbf{a}f) = 0
-$$ {#eq-vlasov}
+$$ {#eq-vlasov-conservative}
 
 The symbol $\nabla$ stands, as usual, for the gradient in $(x, y, z)$ space. The symbol $\partial/\partial\mathbf{v}$ or $\nabla_\mathbf{v}$ stands for the gradient in velocity space:
 $$
@@ -385,7 +391,7 @@ $$
 
 ### Boltzmann equation
 
-It was shown in ??? that the cumulative effect of grazing collisions dominates the cumulative effect of the more infrequently occurring large-angle collisions. In order to see how collisions affect the Vlasov equation, let us now
+It was shown in @sec-collision_ionized that the cumulative effect of grazing collisions dominates the cumulative effect of the more infrequently occurring large-angle collisions. In order to see how collisions affect the Vlasov equation, let us now
 temporarily imagine that the grazing collisions are replaced by an equivalent sequence of abrupt large scattering angle encounters as shown in @fig-phase-space-collision. Two particles involved in a collision do not significantly change their positions during the course of a collision, but they do substantially change their velocities. For
 example, a particle making a head-on collision with an equal mass stationary particle will stop after the collision, while the target particle will assume the velocity of the incident particle. If we draw the detailed phase-space trajectories characterized by a collision between two particles we see that each particle has a sudden change in its vertical coordinate (i.e., velocity) but no change in its horizontal coordinate (i.e., position). The collision-induced velocity jump occurs very fast so that if the phase-space trajectories were recorded with a "movie camera" having insufficient framing rate to catch the details of the jump, the resulting movie would show particles being spontaneously created or annihilated within given volumes of phase-space (e.g., within the boxes shown in @fig-phase-space-collision).
 
@@ -441,11 +447,30 @@ The fact that $\mathrm{d}f/\mathrm{d}t$ is constant in the absence of collisions
 
 ::: {.content-visible unless-format="pdf"}
 
-![(A) Representation in one-dimensional phase space of a beam of electrons all with the same velocity $v_0$. The distribution function $f(x, v_x)$ is infinite along the line and zero elsewhere. The line is also the trajectory of individual electrons, which move in the direction of the arrow. (B) when a plasma wave exists in the electron beam. The entire pattern moves to the right with the phase velocity of the wave. If the observer goes to the frame of the wave, the pattern would stand still, and electrons would be seen to trace the curve with the velocity $v_0-v_\phi$.](../images/beam_e_dist_1d.png){#fig-beam-e-dist-1d}
+<!-- Missing images: beam_e_dist_1d.png, wave_potential.png, contour_dist.png -->
+::: {#fig-beam-e-dist-1d}
+::: {.callout-note title="Missing Figure"}
+*Placeholder for `../images/beam_e_dist_1d.png`*
+:::
 
-![The potential of a plasma wave, as seen by an electron. The pattern moves with the velocity $v_\phi$. An electron with small velocity relative to the wave would be trapped in a potential trough and be carried along with the wave.](../images/wave_potential.png){#fig-wave-potential}
+(A) Representation in one-dimensional phase space of a beam of electrons all with the same velocity $v_0$. The distribution function $f(x, v_x)$ is infinite along the line and zero elsewhere. The line is also the trajectory of individual electrons, which move in the direction of the arrow. (B) When a plasma wave exists in the electron beam, the entire pattern moves to the right with the phase velocity of the wave. In the wave frame, the pattern stands still and electrons trace the curve with velocity $v_0-v_\phi$.
+:::
 
-![Electron trajectories, or contours of constant $f$, as seen in the wave frame, in which the pattern is stationary. This type of diagram, appropriate for finite distributions $f(v)$, is easier to understand than the $\delta$-function distribution of @fig-beam-e-dist-1d.](../images/contour_dist.png){#fig-contour-dist}
+::: {#fig-wave-potential}
+::: {.callout-note title="Missing Figure"}
+*Placeholder for `../images/wave_potential.png`*
+:::
+
+The potential of a plasma wave, as seen by an electron. The pattern moves with velocity $v_\phi$. An electron with small velocity relative to the wave is trapped in a potential trough and carried along with the wave.
+:::
+
+::: {#fig-contour-dist}
+::: {.callout-note title="Missing Figure"}
+*Placeholder for `../images/contour_dist.png`*
+:::
+
+Electron trajectories, or contours of constant $f$, as seen in the wave frame, in which the pattern is stationary. This type of diagram, appropriate for finite distributions $f(v)$, is easier to understand than the $\delta$-function distribution of @fig-beam-e-dist-1d.
+:::
 
 :::
 
@@ -784,6 +809,21 @@ $$
 
 Since $\Im(\omega)$ is negative, there is a collisionless damping of plasma waves; this is called _Landau damping_. As is evident from the expression, this damping is extremely small for small $k\lambda_D$, but becomes important for $k\lambda_D = \mathcal{O}(1)$. This effect is connected with $f_1$, the distortion of the distribution function caused by the wave.
 
+![Left: Langmuir wave Vlasov dispersion vs. Bohm–Gross approximation and Landau damping rate $-\gamma/\omega_{pe}$ as a function of $k\lambda_{De}$. Right: Ion-acoustic wave damping ratio $|\gamma/\omega_r|$ as a function of $T_e/T_i$. Generated with [PlasmaWaves.jl](https://henry2004y.github.io/PlasmaWaves/kinetic.html#Unmagnetized-Vlasov-Electrostatic-Dispersion).](../images/pw_landau_dispersion.png){#fig-landau-dispersion}
+
+::: {.content-visible unless-format="pdf"}
+```{=html}
+<figure style="text-align: center;">
+  <video src="https://henry2004y.github.io/PlasmaWaves/assets/gallery/landau_damping.mp4" autoplay loop muted playsinline controls style="max-width: 100%; border-radius: 8px;"></video>
+  <figcaption>Langmuir wave collisionless Landau damping and $(x, v)$ phase-space evolution of resonant electrons — from <a href="https://henry2004y.github.io/PlasmaWaves/kinetic.html#Kinetic-Wave-Animations" target="_blank" rel="noopener">PlasmaWaves.jl</a>.</figcaption>
+</figure>
+```
+:::
+
+::: {.content-visible when-format="pdf"}
+*Animation: [Langmuir Wave & Phase-Space Landau Damping (PlasmaWaves.jl)](https://henry2004y.github.io/PlasmaWaves/kinetic.html#Kinetic-Wave-Animations).*
+:::
+
 ## The Meaning of Landau Damping {#sec-landau_damping}
 
 __The theoretical discovery of wave damping without energy dissipation by collisions is perhaps the most astounding result of plasma physics research__. That this is a real effect has been demonstrated in the laboratory. Although a simple physical explanation for this damping is now available, it is a triumph of applied mathematics that this unexpected effect was first discovered purely mathematically in the course of a careful analysis of a contour integral. Landau damping is a characteristic of collisionless plasmas, but it may also have application in other fields. For instance, in the kinetic treatment of galaxy formation, stars can be considered as atoms of a plasma interacting via gravitational rather than electromagnetic forces. Instabilities of the gas of stars can cause spiral arms to form, but this process is limited by Landau damping.
@@ -880,7 +920,7 @@ This result shows that $\left<\Delta W_k\right>$ depends on the frame of the obs
 
 The result we have just derived, however, still has nothing to do with linear Landau damping. Damping requires a continuous increase of $W_k$ at the expense of wave energy, but we have found that $\left<\Delta W_k\right>$ for untrapped particles is contant in time. If neither the untrapped particles nor the trapped particles are responsible for linear Landau damping, what is? The answer can be gleaned form the following observation: if $\left<\Delta W_k\right>$ is positive, say, there must have been a time when it was increasing. Indeed, there are particles in the original distribution which have velocities so close to $v_\phi$ that at time $t$ they have not yet gone a half wavelength relative to the wave. For these particles, one cannot take the average $\left<\Delta W_k\right>$. These particles can absorb energy from the wave and are properly called the "resonant" particles. As time goes on, the number of resonant electrons decreases, since an increasing number will have shifted more than $\frac{1}{2}\lambda$ from their orginal positions. The damping rate, however, can stay constant, since the amplitude is now smaller, and it takes fewer electrons to maintain a constant damping rate.
 
-The effect of the initial conditions is most easily seen form a phase-space diagram (Fig.7-24)(ADD IT with Luxor?).
+The effect of the initial conditions is most easily seen from a phase-space diagram.
 
 ## A Physical Derivation of Landau Damping
 
@@ -1084,7 +1124,20 @@ $$
 \frac{\omega}{k} = v_s = \Big( \frac{k_BT_e + \gamma_i k_B T_i}{m_i} \Big)^{1/2}
 $$
 
-If $T_e \le T_i$, the phase velocity lies in the region where $f_{0i}(v)$ has a negative slope, as shown in Fig.7-30(A)(ADD IT!!!). Consequently, ion waves are heavily Landau-damped if $T_e \le T_i$. Ion waves are observable only if $T_e \gg T_i$(Fig.7-30(B)), so that the phase velocity lies far in the tail of the ion velocity distribution. A clever way to introduce Landau damping in a controlled manner was employed by Alexeff, Jones, and  Montgomery. A weakly damped ion wave was created in a heavy-ion plasma (such as xenon) with $T_e \gg T_i$. A small amount of a light atom (helium) was then added. Since the helium had about the temperature as the xenon but had much smaller mass, its distribution function was much broader, as shown by the dashed curve in Fig.7-30(B). The resonant helium ions then caused the wave to damp.
+If $T_e \le T_i$, the phase velocity lies in the region where $f_{0i}(v)$ has a negative slope, so ion waves are heavily Landau-damped (see the right panel of @fig-landau-dispersion). Ion waves are weakly damped and observable only if $T_e \gg T_i$, so that the phase velocity lies far in the tail of the ion velocity distribution. A clever way to introduce Landau damping in a controlled manner was employed by Alexeff, Jones, and Montgomery. A weakly damped ion wave was created in a heavy-ion plasma (such as xenon) with $T_e \gg T_i$. A small amount of a light atom (helium) was then added. Since the helium had about the same temperature as the xenon but had much smaller mass, its distribution function was much broader, and the resonant helium ions then caused the wave to damp.
+
+::: {.content-visible unless-format="pdf"}
+```{=html}
+<figure style="text-align: center;">
+  <video src="https://henry2004y.github.io/PlasmaWaves/assets/gallery/ion_acoustic.mp4" autoplay loop muted playsinline controls style="max-width: 100%; border-radius: 8px;"></video>
+  <figcaption>Ion-acoustic wave damping comparison between $T_e / T_i = 15$ (weakly damped) and $T_e / T_i = 1$ (strongly ion-Landau-damped) — from <a href="https://henry2004y.github.io/PlasmaWaves/kinetic.html#Kinetic-Wave-Animations" target="_blank" rel="noopener">PlasmaWaves.jl</a>.</figcaption>
+</figure>
+```
+:::
+
+::: {.content-visible when-format="pdf"}
+*Animation: [Ion-Acoustic Wave Damping (PlasmaWaves.jl)](https://henry2004y.github.io/PlasmaWaves/kinetic.html#Kinetic-Wave-Animations).*
+:::
 
 ### The Plasma Dispersion Function
 
@@ -1377,7 +1430,20 @@ $$
 \frac{k_\perp^2}{k_D^2} = 2\omega_c^2 \sum_{n=1}^\infty \frac{e^{-b}I_n(b)}{\omega^2 - n\omega_c^2}n^2 \equiv \alpha(\omega, b)
 $$
 
-... (ADD fig.7-33!!!)
+![Electron Bernstein wave ($k_\parallel = 0$) dispersion passbands between consecutive cyclotron harmonics $\omega/\Omega_e = n$, generated with [PlasmaWaves.jl](https://henry2004y.github.io/PlasmaWaves/kinetic.html#Unmagnetized-Vlasov-Electrostatic-Dispersion).](../images/pw_bernstein_dispersion.png){#fig-bernstein-dispersion}
+
+::: {.content-visible unless-format="pdf"}
+```{=html}
+<figure style="text-align: center;">
+  <video src="https://henry2004y.github.io/PlasmaWaves/assets/gallery/bernstein_wave.mp4" autoplay loop muted playsinline controls style="max-width: 100%; border-radius: 8px;"></video>
+  <figcaption>Electron Bernstein wave propagating perpendicular to $\mathbf{B}_0$ via cyclotron harmonic coupling — from <a href="https://henry2004y.github.io/PlasmaWaves/kinetic.html#Electron-Bernstein-Wave" target="_blank" rel="noopener">PlasmaWaves.jl</a>.</figcaption>
+</figure>
+```
+:::
+
+::: {.content-visible when-format="pdf"}
+*Animation: [Electron Bernstein Wave (PlasmaWaves.jl)](https://henry2004y.github.io/PlasmaWaves/kinetic.html#Electron-Bernstein-Wave).*
+:::
 
 To obtain the fluid limit, we repalce $I_n(b)$ by its small-$b$ value $(b/2)^n/n!$. Only the $n=1$ term remains in the limit $b\rightarrow 0$, and we obtain
 
